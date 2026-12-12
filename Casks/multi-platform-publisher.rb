@@ -4,24 +4,16 @@ cask "multi-platform-publisher" do
 
   url "https://github.com/takumixyz/multi-platform-publisher/releases/download/v#{version}/Multi-Platform-Publisher-#{version}-macos.zip"
   name "Multi-Platform Publisher"
-  desc "Fills upload forms on 13 platforms from a local folder; never clicks Publish"
+  desc "Fill upload forms on 13 platforms from a local folder"
   homepage "https://github.com/takumixyz/multi-platform-publisher"
-
-  livecheck do
-    url :url
-    strategy :github_latest
-  end
 
   depends_on macos: ">= :monterey"
 
   app "Multi-Platform Publisher.app"
 
-  # The app is ad-hoc signed and not notarized. Homebrew downloads carry the
-  # com.apple.quarantine attribute, which makes Gatekeeper block first launch;
-  # remove it so the app opens directly.
   postflight do
     system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Multi-Platform Publisher.app"]
+                   args: ["-rd", "com.apple.quarantine", "#{appdir}/Multi-Platform Publisher.app"]
   end
 
   zap trash: [
@@ -32,9 +24,8 @@ cask "multi-platform-publisher" do
   ]
 
   caveats <<~EOS
-    The app is ad-hoc signed and not notarized. This cask removes the
-    quarantine attribute after install so it opens without the Gatekeeper
-    prompt. Source and releases:
-      https://github.com/takumixyz/multi-platform-publisher
+    The app is not notarized. This cask removes the quarantine
+    attribute after install so macOS opens it without the
+    unidentified-developer warning.
   EOS
 end
