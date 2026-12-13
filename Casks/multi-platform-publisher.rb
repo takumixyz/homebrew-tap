@@ -1,6 +1,6 @@
 cask "multi-platform-publisher" do
   version "1.2.0"
-  sha256 "5c41c4733f7ebdfe879c2407f25b95054cf4e164a9cca0f550696f3477949216"
+  sha256 "3b58823e597447f2737aae62102579bb3b76aeb612795f282041cbccdbd5db1c"
 
   url "https://github.com/takumixyz/multi-platform-publisher/releases/download/v#{version}/Multi-Platform-Publisher-#{version}-macos.zip"
   name "Multi-Platform Publisher"
